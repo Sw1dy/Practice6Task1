@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.practice6task1.domain.model.Photo
+import com.example.practice6task1.presentation.detail.PhotoDetailScreen
 import com.example.practice6task1.presentation.photos.PhotosScreen
 
 @Composable
@@ -17,10 +17,24 @@ fun AppNavigation() {
     ) {
         composable(Routes.PHOTOS_LIST) {
             PhotosScreen(
-                onPhotoClick = { photo: Photo ->
-                    // Детальный экран подключим следующим шагом
+                onPhotoClick = { photo ->
+                    SelectedPhotoHolder.selectedPhoto = photo
+                    navController.navigate(Routes.PHOTO_DETAIL)
                 }
             )
+        }
+
+        composable(Routes.PHOTO_DETAIL) {
+            val photo = SelectedPhotoHolder.selectedPhoto
+
+            if (photo != null) {
+                PhotoDetailScreen(
+                    photo = photo,
+                    onBackClick = {
+                        navController.popBackStack()
+                    }
+                )
+            }
         }
     }
 }

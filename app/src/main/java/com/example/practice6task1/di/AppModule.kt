@@ -4,6 +4,8 @@ import com.example.practice6task1.data.remote.PicsumApi
 import com.example.practice6task1.data.repository.PhotoRepositoryImpl
 import com.example.practice6task1.domain.repository.PhotoRepository
 import com.example.practice6task1.domain.usecase.GetPhotosUseCase
+import com.squareup.moshi.Moshi
+import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
@@ -23,11 +25,16 @@ object AppModule {
             .addInterceptor(loggingInterceptor)
             .build()
 
+    private val moshi: Moshi =
+        Moshi.Builder()
+            .add(KotlinJsonAdapterFactory())
+            .build()
+
     private val retrofit: Retrofit =
         Retrofit.Builder()
             .baseUrl(BASE_URL)
             .client(okHttpClient)
-            .addConverterFactory(MoshiConverterFactory.create())
+            .addConverterFactory(MoshiConverterFactory.create(moshi))
             .build()
 
     private val picsumApi: PicsumApi =
